@@ -1638,6 +1638,7 @@ function drawOverlayBits() {
 function render() {
   renderWorld();
   drawMarinePlayer();
+  drawWeapon();
   drawMinimap();
   drawOverlayBits();
   drawHud();
