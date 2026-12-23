@@ -1374,6 +1374,9 @@ function drawWeapon() {
   const x = (W / 2 - 75 + bobX + kick * 0.35) | 0;
   const y = (VIEW_H - gunH + bobY + kick) | 0;
 
+  // Keep the marine visible behind the weapon: shoulders, chest armor and sleeves.
+  drawMarineBody(x, y);
+
   if (ammo <= 0) {
     drawFist(x + 22, y + 14);
     drawFist(x + 88, y + 10);
@@ -1433,6 +1436,31 @@ function drawWeapon() {
     ctx.fillStyle = "#fff";
     ctx.fillRect(x + 124, y + 7, 5, 8);
   }
+}
+
+function drawMarineBody(x, y) {
+  // Rear silhouette and chest plate.
+  gunRect(x - 5, y + 43, 42, 27, "#202a20", "#46533b");
+  gunRect(x + 108, y + 43, 42, 27, "#202a20", "#46533b");
+  gunRect(x + 25, y + 49, 88, 27, "#263126", "#59664a");
+  gunRect(x + 45, y + 47, 48, 29, "#4b5546", "#879078");
+  ctx.fillStyle = "#1a211b";
+  ctx.fillRect(x + 51, y + 54, 36, 15);
+  ctx.fillStyle = "#c59a45";
+  ctx.fillRect(x + 65, y + 52, 9, 3);
+  ctx.fillRect(x + 65, y + 70, 9, 3);
+
+  // Armored shoulders and sleeves remain visible on both sides of the shotgun.
+  gunRect(x - 11, y + 39, 30, 23, "#34432f", "#71805a");
+  gunRect(x + 119, y + 39, 30, 23, "#34432f", "#71805a");
+  gunRect(x + 5, y + 53, 42, 17, "#3d4937", "#778367");
+  gunRect(x + 103, y + 53, 42, 17, "#3d4937", "#778367");
+  ctx.fillStyle = "#b78b3d";
+  ctx.fillRect(x - 4, y + 45, 13, 3);
+  ctx.fillRect(x + 128, y + 45, 13, 3);
+  ctx.fillStyle = "#202820";
+  ctx.fillRect(x + 12, y + 63, 25, 4);
+  ctx.fillRect(x + 112, y + 63, 25, 4);
 }
 
 function gunRect(x, y, w, h, fill, hi) {
