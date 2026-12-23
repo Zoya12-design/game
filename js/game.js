@@ -1367,35 +1367,71 @@ function drawFace(x, y) {
 }
 
 function drawWeapon() {
-  const gunH = Math.round(VIEW_H * 0.32);
+  const gunH = Math.round(VIEW_H * 0.36);
   const bobX = Math.cos(walkPhase * 0.5) * (moving ? 4 : 0);
   const bobY = Math.sin(walkPhase) * (moving ? 5 : 0);
   const kick = weaponKick * 16;
-  const x = (W / 2 - 58 + bobX + kick * 0.35) | 0;
+  const x = (W / 2 - 75 + bobX + kick * 0.35) | 0;
   const y = (VIEW_H - gunH + bobY + kick) | 0;
+
   if (ammo <= 0) {
-    drawFist(x + 4, y + 8);
-    drawFist(x + 70, y + 4);
+    drawFist(x + 22, y + 14);
+    drawFist(x + 88, y + 10);
     return;
   }
-  gunRect(x + 46, y + 10, 62, 14, "#6a7078", "#c5ccd4");
-  gunRect(x + 102, y + 8, 12, 18, "#3e434a", "#9aa1aa");
-  gunRect(x + 34, y + 18, 36, 18, "#8d929a", "#e7edf2");
-  gunRect(x + 22, y + 30, 18, 34, "#8a4b22", "#c47a3a");
-  gunRect(x + 36, y + 32, 14, 26, "#5c3016", "#a86428");
-  gunRect(x + 50, y + 32, 26, 10, "#2c2f34", "#6a6e76");
-  gunRect(x + 48, y + 34, 22, 16, "#e7b48a", "#f3d2b0");
-  gunRect(x + 32, y + 44, 20, 16, "#e7b48a", "#f6d7b8");
-  ctx.fillStyle = "#a86b42";
-  ctx.fillRect(x + 52, y + 40, 14, 3);
-  ctx.fillRect(x + 36, y + 50, 12, 3);
+
+  // Twin barrels and front sight.
+  gunRect(x + 78, y + 8, 43, 10, "#343a42", "#8c969f");
+  gunRect(x + 78, y + 21, 43, 10, "#252a31", "#737d87");
+  ctx.fillStyle = "#111820";
+  ctx.fillRect(x + 114, y + 10, 7, 6);
+  ctx.fillRect(x + 114, y + 23, 7, 6);
+  ctx.fillStyle = "#c5ccd4";
+  ctx.fillRect(x + 84, y + 10, 28, 2);
+  ctx.fillRect(x + 84, y + 23, 28, 2);
+
+  // Receiver, ejection port, trigger guard and stock.
+  gunRect(x + 48, y + 27, 75, 22, "#555e68", "#aeb7c1");
+  gunRect(x + 92, y + 31, 18, 8, "#171c22", "#737d87");
+  ctx.fillStyle = "#d3a34f";
+  ctx.fillRect(x + 96, y + 33, 9, 2);
+  gunRect(x + 26, y + 37, 34, 18, "#75401f", "#c17a3b");
+  gunRect(x + 18, y + 43, 18, 12, "#4b2918", "#986039");
+  gunRect(x + 62, y + 47, 18, 22, "#242930", "#59616b");
+  ctx.fillStyle = "#d0a15b";
+  ctx.fillRect(x + 69, y + 50, 3, 7);
+  ctx.fillStyle = "#171b20";
+  ctx.fillRect(x + 70, y + 57, 2, 5);
+
+  // Fore-end grip and the player's hands.
+  gunRect(x + 76, y + 39, 26, 13, "#6b3a20", "#b66d32");
+  ctx.fillStyle = "#3b2117";
+  for (let i = 0; i < 4; i++) ctx.fillRect(x + 80 + i * 5, y + 42, 2, 7);
+  gunRect(x + 47, y + 49, 25, 17, "#d69a70", "#f0c39e");
+  gunRect(x + 89, y + 49, 26, 17, "#d69a70", "#f0c39e");
+  ctx.fillStyle = "#9b6044";
+  ctx.fillRect(x + 52, y + 61, 16, 3);
+  ctx.fillRect(x + 94, y + 61, 16, 3);
+  ctx.fillStyle = "#f4d2b1";
+  ctx.fillRect(x + 53, y + 51, 14, 3);
+  ctx.fillRect(x + 95, y + 51, 14, 3);
+
+  // Small metal details give the weapon a readable pixel-art silhouette.
+  ctx.fillStyle = "#e1b85f";
+  ctx.fillRect(x + 58, y + 31, 3, 3);
+  ctx.fillRect(x + 116, y + 34, 3, 3);
+  ctx.fillStyle = "#111820";
+  ctx.fillRect(x + 64, y + 35, 18, 2);
+
   if (muzzle > 0) {
+    ctx.fillStyle = "rgba(255, 126, 20, 0.35)";
+    ctx.fillRect(x + 112, y - 5, 25, 35);
     ctx.fillStyle = "#fff6c8";
-    ctx.fillRect(x + 108, y, 22, 22);
-    ctx.fillStyle = "#ffb01a";
-    ctx.fillRect(x + 112, y + 4, 14, 14);
+    ctx.fillRect(x + 117, y - 1, 17, 24);
+    ctx.fillStyle = "#ff9e18";
+    ctx.fillRect(x + 120, y + 3, 12, 16);
     ctx.fillStyle = "#fff";
-    ctx.fillRect(x + 116, y + 8, 6, 6);
+    ctx.fillRect(x + 124, y + 7, 5, 8);
   }
 }
 
