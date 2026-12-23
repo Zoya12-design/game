@@ -105,6 +105,61 @@ let shake = 0;
 
 let tex = {};
 
+let marineSprite = null;
+let marineSpriteReady = false;
+
+function loadMarineSprite() {
+  const image = new Image();
+  image.onload = () => {
+    const source = document.createElement("canvas");
+    source.width = image.naturalWidth;
+    source.height = image.naturalHeight;
+    const sourceCtx = source.getContext("2d", { willReadFrequently: true });
+    sourceCtx.drawImage(image, 0, 0);
+    const frame = sourceCtx.getImageData(0, 0, source.width, source.height);
+    const pixels = frame.data;
+
+    // The supplied reference is a JPEG with a dark room behind the marine.
+    // Fade only near-black/neutral pixels so the green armor and shotgun remain.
+    for (let i = 0; i < pixels.length; i += 4) {
+      const red = pixels[i];
+      const green = pixels[i + 1];
+      const blue = pixels[i + 2];
+      const max = Math.max(red, green, blue);
+      const min = Math.min(red, green, blue);
+      const brightness = (red + green + blue) / 3;
+      const saturation = max - min;
+      if (brightness < 24) {
+        pixels[i + 3] = 0;
+      } else if (brightness < 78 && saturation < 24) {
+        pixels[i + 3] = Math.round(255 * (brightness - 24) / 54);
+      }
+    }
+    sourceCtx.putImageData(frame, 0, 0);
+    marineSprite = source;
+    marineSpriteReady = true;
+  };
+  image.onerror = () => {
+    console.warn("Marine artwork could not be loaded.");
+  };
+  image.src = "598px-Doom3marine_f01.jpg";
+}
+
+function drawMarinePlayer() {
+  if (!marineSpriteReady || !marineSprite) return;
+  const bobX = Math.cos(walkPhase * 0.5) * (moving ? 2.5 : 0);
+  const bobY = Math.sin(walkPhase) * (moving ? 2.5 : 0);
+  const recoil = weaponKick * 3;
+  const height = 178;
+  const width = height * (marineSprite.width / marineSprite.height);
+  const x = (W - width) / 2 + bobX;
+  const y = VIEW_H - height + 5 + bobY + recoil;
+  ctx.save();
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(marineSprite, x, y, width, height);
+  ctx.restore();
+}
+
 function rng(seed) {
   let a = seed >>> 0;
   return function rand() {
@@ -1582,7 +1637,7 @@ function drawOverlayBits() {
 
 function render() {
   renderWorld();
-  drawWeapon();
+  drawMarinePlayer();
   drawMinimap();
   drawOverlayBits();
   drawHud();
@@ -1681,6 +1736,7 @@ try {
 }
 
 buildTextures();
+loadMarineSprite();
 loadLevel();
 bindInput();
 refreshBest();
