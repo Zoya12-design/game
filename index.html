@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inferno — E1M1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=4">
+</head>
+<body>
+  <div id="stage">
+    <div id="frame">
+      <canvas id="game" width="320" height="248"></canvas>
+      <div id="scan"></div>
+
+      <section id="menu" class="panel">
+        <p class="eyebrow">E1M1 · THE GATE</p>
+        <h1>INFERNO</h1>
+        <p class="lead">A hellgate opened under the complex. Take the red key from the west wing, break the seal, and reach the sigil.</p>
+        <button id="enter" type="button">ENTER</button>
+        <div class="controls">
+          <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>Shift</kbd> run</div>
+          <div>Mouse or <kbd>Arrows</kbd> look · click locks the mouse</div>
+          <div><kbd>Space</kbd> or click fires · <kbd>E</kbd> opens doors</div>
+          <div><kbd>Esc</kbd> pause · <kbd>M</kbd> mute</div>
+        </div>
+        <p id="best" class="best"></p>
+      </section>
+
+      <section id="pause" class="panel hidden">
+        <h1>PAUSED</h1>
+        <button id="resume" type="button">RESUME</button>
+        <button id="restart" type="button" class="ghost">RESTART</button>
+        <button id="quit" type="button" class="ghost">MENU</button>
+      </section>
+
+      <section id="end" class="panel hidden">
+        <h1 id="end-title">YOU DIED</h1>
+        <div id="end-body"></div>
+        <button id="again" type="button">AGAIN</button>
+        <button id="to-menu" type="button" class="ghost">MENU</button>
+      </section>
+
+      <div id="toast"></div>
+    </div>
+  </div>
+  <script src="js/game.js"></script>
+</body>
+</html>

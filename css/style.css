@@ -1,0 +1,169 @@
+html, body {
+  height: 100%;
+  margin: 0;
+  background: #070203;
+  color: #f3e6d4;
+  font-family: "Segoe UI", sans-serif;
+}
+
+#stage {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#frame {
+  position: relative;
+  width: min(100vw, calc(100vh * 320 / 248));
+  height: min(100vh, calc(100vw * 248 / 320));
+  overflow: hidden;
+  background: #000;
+  box-shadow:
+    0 0 0 2px #4a1010,
+    0 0 80px rgba(120, 10, 10, 0.35);
+}
+
+canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  background: #000;
+}
+
+#scan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.18)),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.14) 0 1px,
+      transparent 1px 3px
+    );
+  box-shadow: inset 0 0 90px 24px rgba(0, 0, 0, 0.45);
+}
+
+.panel {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 28px 22px;
+  text-align: center;
+  background: #070203;
+}
+
+.panel.hidden {
+  display: none;
+}
+
+.eyebrow {
+  margin: 0;
+  letter-spacing: 0.28em;
+  font-size: 11px;
+  color: #e8c56b;
+}
+
+h1 {
+  margin: 0;
+  font-family: "Press Start 2P", monospace;
+  font-size: clamp(18px, 4.4vw, 34px);
+  line-height: 1.35;
+  color: #ff3b2f;
+  text-shadow:
+    0 3px 0 #3a0000,
+    0 0 18px rgba(255, 40, 20, 0.75);
+}
+
+.lead {
+  margin: 0;
+  max-width: 46ch;
+  font-size: 15px;
+  line-height: 1.45;
+  color: #f0e2d0;
+}
+
+.controls {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #eadccb;
+}
+
+kbd {
+  display: inline-block;
+  margin: 0 2px;
+  padding: 1px 5px;
+  border: 1px solid #e8c56b;
+  border-bottom-width: 2px;
+  color: #ffe7a8;
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+}
+
+button {
+  font-family: "Press Start 2P", monospace;
+  font-size: 12px;
+  color: #fff6ea;
+  background: #7c1414;
+  border: 3px solid #e8c56b;
+  padding: 12px 18px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #9a1c1c;
+}
+
+button.ghost {
+  background: transparent;
+  border-color: #a06060;
+  color: #f0d0d0;
+}
+
+.best {
+  margin: 4px 0 0;
+  font-family: "Press Start 2P", monospace;
+  font-size: 9px;
+  color: #e8c56b;
+}
+
+#end-body {
+  display: grid;
+  gap: 6px;
+  font-size: 16px;
+}
+
+#end-body p {
+  margin: 0;
+}
+
+#toast {
+  position: absolute;
+  z-index: 3;
+  top: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 90%;
+  color: #ffd15c;
+  font-family: "Press Start 2P", monospace;
+  font-size: clamp(8px, 1.7vw, 12px);
+  line-height: 1.5;
+  text-align: center;
+  text-shadow: 0 2px 0 #000;
+  pointer-events: none;
+  opacity: 0;
+}
+
+#toast.show {
+  opacity: 1;
+}
