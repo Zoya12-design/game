@@ -1,66 +1,97 @@
 # INFERNO — E1M1: The Gate
 
-A retro-inspired first-person demon shooter built with **HTML, CSS, Canvas 2D, and vanilla JavaScript**. Explore a hellish facility, collect the red key, fight your way through demons, unlock the sealed door, and reach the portal.
+A retro-inspired, browser-based first-person shooter built with **vanilla JavaScript, HTML5 Canvas, and CSS**. Explore a hostile sci-fi facility, collect the red key, fight demons, unlock the sealed door, and reach the portal.
 
-## Features
+<p align="center">
+  <a href="https://game-zoyahulio1.vercel.app/"><strong>▶ Play the live game</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/Zoya12-design/game">View source code</a>
+</p>
 
-- Raycasting renderer for a classic pseudo-3D first-person view.
-- Procedurally drawn pixel-art environments, weapons, pickups, demons, and portal effects.
-- Two enemy types with patrol, chase, attack, hurt, and defeat states.
-- Health, armor, ammunition, collectible items, and a locked-door objective.
-- Minimap, crosshair, damage feedback, weapon recoil, and muzzle flash.
-- Sound effects generated with the Web Audio API.
-- Pause, restart, mute, and best-time tracking.
-- No frameworks, build tools, or external game assets required.
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-f7df1e?logo=javascript&logoColor=111)
+![HTML5](https://img.shields.io/badge/HTML5-Canvas-e34f26?logo=html5&logoColor=fff)
+![CSS3](https://img.shields.io/badge/CSS3-Styling-1572b6?logo=css3&logoColor=fff)
+![Deployment](https://img.shields.io/badge/Live-Vercel-black?logo=vercel)
+
+## Overview
+
+INFERNO is a small game-engine experiment focused on recreating the feel of classic corridor shooters in a lightweight web experience. The 3D-like environment is rendered with a **2D raycasting technique** on the Canvas API, while enemies, pickups, weapons, and interface elements are drawn in code.
+
+## Gameplay features
+
+- **Pseudo-3D raycasting:** first-person corridors, wall depth, perspective, and distance-based shading.
+- **Combat:** two enemy types with patrol, chase, attack, damage, and defeat behaviours.
+- **Level objective:** find the red key, unlock the sealed door, and reach the exit portal.
+- **Player systems:** health, armor, ammunition, pickups, weapon recoil, and muzzle flash.
+- **Game interface:** minimap, crosshair, HUD, damage feedback, pause/restart, and best-time tracking.
+- **Audio:** synthesized sound effects using the Web Audio API.
+- **No game framework:** implemented with plain JavaScript and browser APIs.
 
 ## Controls
 
-| Action | Control |
+| Action | Keyboard / Mouse |
 | --- | --- |
 | Move | W, A, S, D |
 | Run | Shift |
-| Look | Mouse or arrow keys |
+| Look around | Mouse or arrow keys |
 | Fire | Space or left-click |
-| Open / use | E |
+| Use door / interact | E |
 | Pause / resume | Esc |
-| Mute / unmute | M |
+| Toggle sound | M |
 
-Click the game view to capture the mouse for aiming. Press **Esc** to release it.
+Click the game view to capture the mouse for aiming. Press **Esc** to pause and release the pointer.
+
+## Tech stack
+
+- **HTML5** — page structure and Canvas element
+- **CSS3** — layout, menus, visual styling, and responsive sizing
+- **JavaScript (ES6+)** — game loop, input, gameplay logic, enemies, and rendering
+- **Canvas 2D API** — raycasting renderer and procedural pixel-art drawing
+- **Web Audio API** — synthesized gameplay sound effects
+- **Vercel** — production hosting
 
 ## Run locally
 
 1. Clone the repository:
+
    ```bash
    git clone https://github.com/Zoya12-design/game.git
    cd game
    ```
-2. Open `index.html` in a modern browser, or start a local server:
+
+2. Start a local web server from the project directory:
+
    ```bash
    python -m http.server 8000
    ```
-3. Visit [http://localhost:8000](http://localhost:8000).
 
-You can also use the VS Code **Live Server** extension.
+3. Open [http://localhost:8000](http://localhost:8000) in your browser.
+
+You can also open the folder in VS Code and use the **Live Server** extension.
 
 ## Project structure
 
 ```text
 game/
-├── index.html       # Game shell and menu screens
+├── index.html       # Game page, canvas, and menu screens
 ├── css/
-│   └── style.css    # Layout, menu styling, and responsive rules
+│   └── style.css    # Layout, menus, and visual styling
 └── js/
-    └── game.js      # Game loop, raycasting, enemies, input, audio, and HUD
+    └── game.js      # Raycasting, game loop, enemies, controls, audio, and HUD
 ```
 
-## Built with
+## Engineering highlights
 
-- HTML5
-- CSS3
-- JavaScript (ES6+)
-- Canvas 2D API
-- Web Audio API
+- Uses a fixed low-resolution render buffer and scales it for a crisp retro look.
+- Uses raycasting and a depth buffer to determine visible wall surfaces.
+- Generates environment textures and game sprites procedurally with Canvas.
+- Keeps the project dependency-light: no game engine or frontend framework is required.
 
-## Note
+## Project links
 
-INFERNO is an independent retro-inspired browser game project. It is not an official DOOM release and does not include original DOOM assets.
+- **Live demo:** https://game-zoyahulio1.vercel.app/
+- **GitHub repository:** https://github.com/Zoya12-design/game
+
+## About
+
+INFERNO is an independent learning project inspired by the atmosphere and mechanics of classic first-person shooters. It is **not an official DOOM release** and does not include original DOOM game assets.
