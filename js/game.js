@@ -1637,7 +1637,8 @@ function drawOverlayBits() {
 
 function render() {
   renderWorld();
-  drawMarinePlayer();
+  // Render the first-person weapon/arms only; the supplied full-body JPG is a flat
+  // background image, not a transparent or animated 3D player model.
   drawWeapon();
   drawMinimap();
   drawOverlayBits();
@@ -1737,7 +1738,6 @@ try {
 }
 
 buildTextures();
-loadMarineSprite();
 loadLevel();
 bindInput();
 refreshBest();
